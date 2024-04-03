@@ -7,15 +7,13 @@ import java.awt.event.MouseEvent;
 
 public class SudokuGrid extends JPanel {
     private int[][] grid;
-    private int[][] colorGrid; // Pour stocker les couleurs des cases cliquées
-    private int lastClickedRow = -1; // Pour stocker la dernière ligne cliquée
-    private int lastClickedCol = -1; // Pour stocker la dernière colonne cliquée
+    private int lastClickedRow = -1;
+    private int lastClickedCol = -1;
     private int cellSize = 50;
     private int margin = 20;
 
     public SudokuGrid() {
         this.grid = new int[9][9];
-        this.colorGrid = new int[9][9];
         initializeGrid();
 
         JButton addNumberButton = new JButton("Add Number");
@@ -96,15 +94,15 @@ public class SudokuGrid extends JPanel {
         // Méthode pour initialiser la grille de sudoku avec des valeurs de test
         // Vous pouvez remplacer ces valeurs par celles d'un vrai Sudoku
         int[][] initialGrid = {
-            {5, 3, 0, 0, 7, 0, 0, 0, 0},
-            {6, 0, 0, 1, 9, 5, 0, 0, 0},
-            {0, 9, 8, 0, 0, 0, 0, 6, 0},
-            {8, 0, 0, 0, 6, 0, 0, 0, 3},
-            {4, 0, 0, 8, 0, 3, 0, 0, 1},
-            {7, 0, 0, 0, 2, 0, 0, 0, 6},
-            {0, 6, 0, 0, 0, 0, 2, 8, 0},
-            {0, 0, 0, 4, 1, 9, 0, 0, 5},
-            {0, 0, 0, 0, 8, 0, 0, 7, 9}
+                {5, 3, 0, 0, 7, 0, 0, 0, 0},
+                {6, 0, 0, 1, 9, 5, 0, 0, 0},
+                {0, 9, 8, 0, 0, 0, 0, 6, 0},
+                {8, 0, 0, 0, 6, 0, 0, 0, 3},
+                {4, 0, 0, 8, 0, 3, 0, 0, 1},
+                {7, 0, 0, 0, 2, 0, 0, 0, 6},
+                {0, 6, 0, 0, 0, 0, 2, 8, 0},
+                {0, 0, 0, 4, 1, 9, 0, 0, 5},
+                {0, 0, 0, 0, 8, 0, 0, 7, 9}
         };
 
         // Copie des valeurs initialisées dans la grille principale
@@ -119,10 +117,12 @@ public class SudokuGrid extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        // Dessiner la grille de sudoku
+        // Dessiner les cases de la grille
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
                 int value = grid[i][j];
+                g.setColor(Color.BLACK);
+                g.drawRect(margin + j * cellSize, margin + i * cellSize, cellSize, cellSize);
                 if (value != 0) {
                     if (value < 10) {
                         g.drawString(String.valueOf(value), margin + j * cellSize + cellSize / 2, margin + i * cellSize + cellSize / 2);
@@ -138,10 +138,10 @@ public class SudokuGrid extends JPanel {
             }
         }
 
-        // Colorer la case cliquée
+        // Colorer la case cliquée en gris
         if (lastClickedRow != -1 && lastClickedCol != -1) {
-            g.setColor(Color.LIGHT_GRAY);
-            g.fillRect(margin + lastClickedCol * cellSize, margin + lastClickedRow * cellSize, cellSize, cellSize);
+            g.setColor(Color.GRAY);
+            g.fillRect(margin + lastClickedCol * cellSize + 1, margin + lastClickedRow * cellSize + 1, cellSize - 1, cellSize - 1);
         }
 
         // Dessiner les lignes de la grille
@@ -151,6 +151,13 @@ public class SudokuGrid extends JPanel {
                 g.drawLine(margin, margin + i * cellSize, margin + 9 * cellSize, margin + i * cellSize);
                 g.drawLine(margin + i * cellSize, margin, margin + i * cellSize, margin + 9 * cellSize);
             }
+        }
+
+        // Distinguer les carrés de 3x3
+        g.setColor(Color.BLUE);
+        for (int i = 0; i <= 9; i += 3) {
+            g.drawLine(margin, margin + i * cellSize, margin + 9 * cellSize, margin + i * cellSize);
+            g.drawLine(margin + i * cellSize, margin, margin + i * cellSize, margin + 9 * cellSize);
         }
     }
 
