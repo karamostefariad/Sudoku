@@ -15,11 +15,8 @@ public class SudokuFrame extends JFrame {
         importButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                File file = FileImporter.importFile(SudokuFrame.this);
-                if (file != null) {
-                    // Faire quelque chose avec le fichier importé
-                    System.out.println("File selected: " + file.getAbsolutePath());
-                }
+                // Utiliser la classe SaveGrid pour importer la grille à partir du fichier
+                new SaveGrid(null).importGridFromFile();
             }
         });
         mainPanel.add(importButton);
@@ -30,12 +27,12 @@ public class SudokuFrame extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 // Créer une nouvelle fenêtre avec une grille vide du modèle Sudoku MVC
                 setVisible(false);
-                SudokuModel model = new SudokuModel();
+                InitModel model = new InitModel();
                 SudokuSolver solver = new SudokuSolver(model.getGrid());
-                SudokuView view = new SudokuView(model, solver);
-                SudokuController controller = new SudokuController(model, view, solver);
-                SudokuWindow sudokuWindow = new SudokuWindow(); // Crée une nouvelle instance de SudokuWindow
-                sudokuWindow.setVisible(true); // Affiche la fenêtre SudokuWindow
+                InitView view = new InitView(model, solver);
+                InitController controller = new InitController(model, view, solver);
+                InitWindow initWindow = new InitWindow(model);
+                initWindow.setVisible(true);
             }
         });
         mainPanel.add(createButton);
