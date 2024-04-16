@@ -86,6 +86,48 @@ public class InitModel {
         }
         return true;
     }
+    public boolean solveAutomatically() {
+        // Recherche d'une case vide dans la grille
+        int[] emptyCell = findEmptyCell();
+        if (emptyCell == null) {
+            // La grille est remplie, donc le Sudoku est résolu
+            return true;
+        }
+
+        int row = emptyCell[0];
+        int col = emptyCell[1];
+
+        // Essayez de placer un nombre de 1 à 9 dans la case vide
+        for (int number = 1; number <= 9; number++) {
+            if (canPlaceNumber(row, col, number)) {
+                // Placez le nombre dans la case
+                grid[row][col] = number;
+
+                // Résolvez récursivement le reste de la grille
+                if (solveAutomatically()) {
+                    // Si la grille est résolue à partir de cette position, retournez true
+                    return true;
+                }
+
+                // Si la grille ne peut pas être résolue à partir de cette position avec ce nombre, réinitialisez la case
+                grid[row][col] = 0;
+            }
+        }
+
+        // Si aucun nombre ne fonctionne à cette position, retournez false pour déclencher la rétrogradation
+        return false;
+    }
+
+    private int[] findEmptyCell() {
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (grid[i][j] == 0) {
+                    return new int[]{i, j};
+                }
+            }
+        }
+        return null; // Aucune case vide trouvée
+    }
     public void startTimer() {
         timer.start();
     }

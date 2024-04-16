@@ -34,7 +34,21 @@ public class ChooseMethod extends JFrame {
         autoButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                //solveAutomatically(grid);
+                // Résoudre automatiquement le Sudoku et mesurer le temps
+                long startTime = System.nanoTime();
+                boolean solved = initModel.solveAutomatically();
+                long endTime = System.nanoTime();
+                long elapsedTime = (endTime - startTime) / 1_000_000; // Convertir en millisecondes
+
+                if (solved) {
+                    JOptionPane.showMessageDialog(null, "Sudoku solved in " + elapsedTime + " milliseconds");
+                    // Ouvrir la fenêtre avec la grille résolue
+                    setVisible(false);
+                    SolvedGrid solvedGrid = new SolvedGrid(initModel);
+                    solvedGrid.setVisible(true);
+                } else {
+                    JOptionPane.showMessageDialog(null, "No solution found");
+                }
             }
         });
         mainPanel.add(autoButton);
