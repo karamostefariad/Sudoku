@@ -3,7 +3,7 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class SudokuView extends JPanel {
-    private SudokuModel model;
+    private InitModel model;
     private SudokuSolver solver; // Instance de SudokuSolver
     public int cellSize = 50;
     public int margin = 20;
@@ -14,7 +14,7 @@ public class SudokuView extends JPanel {
     private JButton solveButton;
     private JButton deleteButton;
 
-    public SudokuView(SudokuModel model, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
+    public SudokuView(InitModel model, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
         this.model = model;
         this.solver = solver; // Initialise l'instance de SudokuSolver
         setPreferredSize(new Dimension(1000, 800));
@@ -85,33 +85,38 @@ public class SudokuView extends JPanel {
         buttonPanel.add(addNumberButton);
         buttonPanel.add(addUncertainButton);
         buttonPanel.add(solveButton);
+        buttonPanel.add(deleteButton);
         add(buttonPanel, BorderLayout.EAST);
     }
 
     public void addNumberButton() {
         int row = model.getLastClickedRow();
-                int col = model.getLastClickedCol();
-                if (isValidPosition(row, col)) {
-                    String input = JOptionPane.showInputDialog("Enter a number (1-9):");
-                    if (input == null || input.isEmpty()) { // Vérifier si la chaîne est nulle ou vide (si l'utilisateur a appuyé sur "Cancel" ou a fermé la boîte de dialogue)
-                        return; // Arrêter le traitement si la chaîne est nulle ou vide
-                    }
-                    int value;
-                    try {
-                        value = Integer.parseInt(input); // Convertir la chaîne en entier
-                    } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(null, "Invalid input! Please enter a valid number.");
-                        return; // Arrêter le traitement si la conversion échoue
-                    }
-                    if (!isValidNumber(value)) {
-                        JOptionPane.showMessageDialog(null, "Invalid input! Please enter a number between 1 and 9.");
-                        return;
-                    }
-                    model.getGrid()[row][col] = value;
-                    repaint();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Please click on a cell first!");
-                }
+        int col = model.getLastClickedCol();
+        if (isValidPosition(row, col)) {
+            String input = JOptionPane.showInputDialog("Enter a number (1-9):");
+            if (input == null || input.isEmpty()) {
+                return;
+            }
+            int value;
+            try {
+                value = Integer.parseInt(input);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Invalid input! Please enter a valid number.");
+                return;
+            }
+            if (!isValidNumber(value)) {
+                JOptionPane.showMessageDialog(null, "Invalid input! Please enter a number between 1 and 9.");
+                return;
+            }
+            if (!model.canPlaceNumber(row, col, value)) {
+                JOptionPane.showMessageDialog(null, "This number cannot be placed here due to conflicting placements.");
+                return;
+            }
+            model.getGrid()[row][col] = value;
+            repaint();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please click on a cell first!");
+        }
     }
 
     public void addUncertainButton() {

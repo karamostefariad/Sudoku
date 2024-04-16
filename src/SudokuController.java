@@ -2,11 +2,11 @@ import javax.swing.*;
 import java.awt.event.*;
 
 public class SudokuController {
-    private SudokuModel model;
+    private InitModel model;
     private SudokuView view;
     private SudokuSolver solver; // Instance de SudokuSolver
 
-    public SudokuController(SudokuModel model, SudokuView view, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
+    public SudokuController(InitModel model, SudokuView view, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
         this.model = model;
         this.view = view;
         this.solver = solver; // Initialise l'instance de SudokuSolver

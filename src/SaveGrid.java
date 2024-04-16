@@ -1,6 +1,14 @@
+/**
+ * La classe <code>SaveGrid</code> est utilisée pour importer ou sauvegarder une grille pour la phase d'initialisation.
+ *  
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
 import javax.swing.*;
 import java.io.*;
 import java.util.Arrays;
+import java.awt.Window;
 
 public class SaveGrid extends JFrame {
     private InitModel initModel;
@@ -36,9 +44,19 @@ public class SaveGrid extends JFrame {
             writer.println(line.toString());
         }
         JOptionPane.showMessageDialog(this, "Grid saved successfully!");
+        closeGridWindow();
     } catch (IOException ex) {
         JOptionPane.showMessageDialog(this, "Error saving grid: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
+}
+
+private void closeGridWindow() {
+    Window[] windows = Window.getWindows();
+    for (Window window : windows) {
+        window.dispose(); // Fermer toutes les fenêtres
+    }
+    MainMenu mainMenu = new MainMenu(); // Instancier MainMenu
+    mainMenu.setVisible(true); // Afficher MainMenu
 }
 
     public void importGridFromFile() {

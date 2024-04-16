@@ -1,3 +1,10 @@
+/**
+ * La classe <code>InitWindow</code> est utilisée pour créer la fenêtre d'initialisation du sudoku.
+ *  
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
 import javax.swing.*;
 import java.awt.*;
 

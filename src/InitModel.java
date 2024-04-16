@@ -1,14 +1,36 @@
+/**
+ * La classe <code>InitModel</code> est utilisée pour la le model de InitWindow.
+ *  
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
+import javax.swing.*;
+import javax.swing.Timer;
+
 public class InitModel {
     private int[][] grid;
     private int lastClickedRow = -1;
     private int lastClickedCol = -1;
+    private Timer timer;
+    private int secondsElapsed;
+    private JLabel timerLabel;
+
+    public InitModel() {
+            this(new int[9][9]);
+        }
 
     public InitModel(int[][] grid) {
         this.grid = grid;
-    }
-
-    public InitModel() {
-        this(new int[9][9]);
+        // Initialiser le timer
+        timer = new Timer(1000, e -> {
+            secondsElapsed++;
+            // Calculer les minutes et les secondes
+            int minutes = secondsElapsed / 60;
+            int seconds = secondsElapsed % 60;
+            // Mettre à jour le label du timer
+            timerLabel.setText("Time: " + minutes + ":" + String.format("%02d", seconds));
+        });
     }
 
     public int[][] getGrid() {
@@ -35,7 +57,10 @@ public class InitModel {
         grid = initialGrid;
     }
 
-    // Méthode pour vérifier si un nombre peut être placé à une position donnée
+    /** Méthode pour vérifier si un nombre peut être placé à une position donnée.
+     * 
+     * @return Si oui ou non le nombre peut être placé.
+     */
     public boolean canPlaceNumber(int row, int col, int number) {
         // Vérifier la ligne
         for (int j = 0; j < 9; j++) {
@@ -60,5 +85,12 @@ public class InitModel {
             }
         }
         return true;
+    }
+    public void startTimer() {
+        timer.start();
+    }
+
+    public void setTimerLabel(JLabel timerLabel) {
+        this.timerLabel = timerLabel;
     }
 }

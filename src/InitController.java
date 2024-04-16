@@ -1,3 +1,10 @@
+/**
+ * La classe <code>IniController</code> est utilisée pour le controller de InitWindow.
+ *  
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
 import javax.swing.*;
 import java.awt.event.*;
 

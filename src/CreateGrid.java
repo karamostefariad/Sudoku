@@ -1,10 +1,19 @@
+/**
+ * La classe <code>CreateGrid</code> est utilisée afficher une fenêtre de choix :
+ * -Importer un fichier contenant une grille.
+ * -Créer une grille à partir de 0.
+ * 
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class SudokuFrame extends JFrame {
-    public SudokuFrame() {
+public class CreateGrid extends JFrame {
+    public CreateGrid() {
         setTitle("Sudoku Menu");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -43,6 +52,6 @@ public class SudokuFrame extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(SudokuFrame::new);
+        SwingUtilities.invokeLater(CreateGrid::new);
     }
 }

@@ -1,73 +1,43 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class SudokuWindow extends JFrame {
     private SudokuView sudokuView;
-    private SudokuModel sudokuModel;
+    private InitModel initModel;
     private SudokuSolver sudokuSolver;
+    private JLabel timerLabel;
 
-    public SudokuWindow(int[][] grid) {
+    // Constructeur pour initialiser la fenêtre avec un objet InitModel
+    public SudokuWindow(InitModel initModel) {
+        this.initModel = initModel;
+
         setTitle("Sudoku Grid");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Initialisation du modèle, de la vue et du solveur
-        sudokuModel = new SudokuModel();
-        sudokuModel.setGrid(grid); // Utilisez setGrid pour initialiser le modèle avec la grille donnée
-        sudokuSolver = new SudokuSolver(sudokuModel.getGrid());
-        sudokuView = new SudokuView(sudokuModel, sudokuSolver);
+        // Initialisation de la vue et du solveur
+        sudokuSolver = new SudokuSolver(initModel.getGrid());
+        sudokuView = new SudokuView(initModel, sudokuSolver);
 
-        // Bouton pour ajouter un nombre
-        JButton addNumberButton = new JButton("Add Number");
-        addNumberButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Appeler la méthode pour ajouter un nombre dans la vue
-                sudokuView.addNumberButton();
-            }
-        });
-
-        // Bouton pour supprimer un nombre
-        JButton deleteButton = new JButton("Delete Number");
-        deleteButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Appeler la méthode pour supprimer un nombre dans la vue
-                sudokuView.deleteNumber();
-            }
-        });
-
-        // Bouton pour sauvegarder la grille
-        JButton solveButton = new JButton("Solve Grid");
-        solveButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Code pour sauvegarder la grille dans un fichier
-                //sudokuView.saveGrid();
-            }
-        });
-
-        // Ajout des boutons à droite de la grille
-        JPanel buttonPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
-        buttonPanel.add(addNumberButton);
-        buttonPanel.add(deleteButton);
-        buttonPanel.add(solveButton);
-
-        // Ajout de la vue et des boutons à la fenêtre
+        // Ajout de la vue à la fenêtre
         getContentPane().add(sudokuView, BorderLayout.CENTER);
-        getContentPane().add(buttonPanel, BorderLayout.EAST);
+
+        // Initialisation du JLabel pour afficher le temps écoulé
+        timerLabel = new JLabel("Time: 0:00", SwingConstants.CENTER);
+        initModel.setTimerLabel(timerLabel);
+        getContentPane().add(timerLabel, BorderLayout.NORTH);
 
         pack();
         setLocationRelativeTo(null);
+
+        // Démarrer le timer dès l'ouverture de la fenêtre
+        initModel.startTimer();
     }
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            int[][] grid = new int[9][9]; // Remplacez ceci par votre grille Sudoku
-            JFrame frame = new SudokuWindow(grid);
-            frame.setVisible(true);
+            InitModel model = new InitModel();
+            SudokuWindow window = new SudokuWindow(model);
+            window.setVisible(true);
         });
     }
 }

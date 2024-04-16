@@ -1,3 +1,10 @@
+/**
+ * La classe <code>InitView</code> est utilisée pour la vue de InitWindow.
+ *  
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -71,7 +78,7 @@ public class InitView extends JPanel {
         buttonPanel.add(saveButton);
         add(buttonPanel, BorderLayout.EAST);
     }
-
+    //Paramètrage du bouton addNumberButton
     public void addNumberButton() {
         int row = model.getLastClickedRow();
         int col = model.getLastClickedCol();
@@ -101,6 +108,8 @@ public class InitView extends JPanel {
             JOptionPane.showMessageDialog(null, "Please click on a cell first!");
         }
     }
+
+    //Paramètrage du bouton deleteNumber
     public void deleteNumber() {
         int row = model.getLastClickedRow();
         int col = model.getLastClickedCol();
