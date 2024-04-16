@@ -1,68 +1,45 @@
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
 import java.io.*;
 import java.util.Arrays;
 
 public class SaveGrid extends JFrame {
-    private JButton saveButton;
-    private JButton importButton;
     private InitModel initModel;
 
     public SaveGrid(InitModel initModel) {
         this.initModel = initModel;
 
-        setTitle("Save Grid");
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-
-        JPanel mainPanel = new JPanel(new FlowLayout());
-
-        saveButton = new JButton("Save");
-        saveButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                saveGridToFile();
-            }
-        });
-        mainPanel.add(saveButton);
-
-        importButton = new JButton("Import File");
-        importButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                importGridFromFile();
-            }
-        });
-        mainPanel.add(importButton);
-
-        add(mainPanel);
-        pack();
-        setLocationRelativeTo(null);
-        setVisible(true);
     }
 
-    private void saveGridToFile() {
+    public void saveGridToFile() {
         JFileChooser fileChooser = new JFileChooser();
         int result = fileChooser.showSaveDialog(this);
 
         if (result == JFileChooser.APPROVE_OPTION) {
             File file = fileChooser.getSelectedFile();
-            try (PrintWriter writer = new PrintWriter(file)) {
-                int[][] grid = initModel.getGrid();
-                for (int i = 0; i < 9; i++) {
-                    int[] row = grid[i];
-                    StringBuilder line = new StringBuilder();
-                    for (int num : row) {
-                        line.append(num == 0 ? '0' : num);
-                    }
-                    writer.println(line.toString());
-                }
-                JOptionPane.showMessageDialog(this, "Grid saved successfully!");
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Error saving grid: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-            }
+            saveToFile(file);
         }
     }
+
+    private void saveToFile(File file) {
+    try (PrintWriter writer = new PrintWriter(file)) {
+        int[][] grid = initModel.getGrid();
+        for (int i = 0; i < 9; i++) {
+            int[] row = grid[i];
+            StringBuilder line = new StringBuilder();
+            for (Integer num : row) { // Utiliser Integer au lieu de int pour permettre la comparaison à null
+                if (num == null) { // Vérifier si la valeur est null
+                    line.append('0');
+                } else {
+                    line.append(num);
+                }
+            }
+            writer.println(line.toString());
+        }
+        JOptionPane.showMessageDialog(this, "Grid saved successfully!");
+    } catch (IOException ex) {
+        JOptionPane.showMessageDialog(this, "Error saving grid: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
 
     public void importGridFromFile() {
         JFileChooser fileChooser = new JFileChooser();

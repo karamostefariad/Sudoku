@@ -4,12 +4,10 @@ import java.awt.event.*;
 public class InitController {
     private InitModel model;
     private InitView view;
-    private SudokuSolver solver; // Instance de SudokuSolver
 
     public InitController(InitModel model, InitView view, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
         this.model = model;
         this.view = view;
-        this.solver = solver; // Initialise l'instance de SudokuSolver
 
         // Ajout d'un écouteur de clic de souris à la vue
         view.addMouseListener(new MouseAdapter() {
@@ -61,19 +59,6 @@ public class InitController {
                 view.repaint();
             } else {
                 JOptionPane.showMessageDialog(null, "Please click on a cell first!");
-            }
-        }
-    }
-
-    // Classe interne pour gérer la résolution du Sudoku
-    class SolveListener implements ActionListener {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            // Utiliser l'instance de SudokuSolver pour résoudre le Sudoku
-            if (solver.solve()) { // Utilise SudokuSolver pour résoudre le Sudoku
-                view.repaint();
-            } else {
-                JOptionPane.showMessageDialog(null, "No solution exists for this Sudoku!");
             }
         }
     }

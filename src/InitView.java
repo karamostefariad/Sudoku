@@ -4,7 +4,6 @@ import java.awt.event.*;
 
 public class InitView extends JPanel {
     private InitModel model;
-    private SudokuSolver solver; // Instance de SudokuSolver
     public int cellSize = 50;
     public int margin = 20;
 
@@ -15,7 +14,6 @@ public class InitView extends JPanel {
 
     public InitView(InitModel model, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
         this.model = model;
-        this.solver = solver; // Initialise l'instance de SudokuSolver
         setPreferredSize(new Dimension(1000, 800));
         setBackground(Color.WHITE);
 
@@ -48,19 +46,14 @@ public class InitView extends JPanel {
             }
         });
         
-        
-
         saveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Utiliser l'instance de SudokuSolver pour résoudre le Sudoku
-                if (solver.solve()) { // Utilise SudokuSolver pour résoudre le Sudoku
-                    repaint();
-                } else {
-                    JOptionPane.showMessageDialog(null, "No solution exists for this Sudoku!");
-                }
+                SaveGrid saveGrid = new SaveGrid(model); // Créer une instance de SaveGrid
+                saveGrid.saveGridToFile(); // Appeler la méthode saveGridToFile
             }
         });
+    
 
          // Ajout d'un écouteur d'événements au bouton pour supprimer un nombre
          deleteButton.addActionListener(new ActionListener() {
@@ -81,28 +74,32 @@ public class InitView extends JPanel {
 
     public void addNumberButton() {
         int row = model.getLastClickedRow();
-                int col = model.getLastClickedCol();
-                if (isValidPosition(row, col)) {
-                    String input = JOptionPane.showInputDialog("Enter a number (1-9):");
-                    if (input == null || input.isEmpty()) { // Vérifier si la chaîne est nulle ou vide (si l'utilisateur a appuyé sur "Cancel" ou a fermé la boîte de dialogue)
-                        return; // Arrêter le traitement si la chaîne est nulle ou vide
-                    }
-                    int value;
-                    try {
-                        value = Integer.parseInt(input); // Convertir la chaîne en entier
-                    } catch (NumberFormatException ex) {
-                        JOptionPane.showMessageDialog(null, "Invalid input! Please enter a valid number.");
-                        return; // Arrêter le traitement si la conversion échoue
-                    }
-                    if (!isValidNumber(value)) {
-                        JOptionPane.showMessageDialog(null, "Invalid input! Please enter a number between 1 and 9.");
-                        return;
-                    }
-                    model.getGrid()[row][col] = value;
-                    repaint();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Please click on a cell first!");
-                }
+        int col = model.getLastClickedCol();
+        if (isValidPosition(row, col)) {
+            String input = JOptionPane.showInputDialog("Enter a number (1-9):");
+            if (input == null || input.isEmpty()) {
+                return;
+            }
+            int value;
+            try {
+                value = Integer.parseInt(input);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "Invalid input! Please enter a valid number.");
+                return;
+            }
+            if (!isValidNumber(value)) {
+                JOptionPane.showMessageDialog(null, "Invalid input! Please enter a number between 1 and 9.");
+                return;
+            }
+            if (!model.canPlaceNumber(row, col, value)) {
+                JOptionPane.showMessageDialog(null, "This number cannot be placed here due to conflicting placements.");
+                return;
+            }
+            model.getGrid()[row][col] = value;
+            repaint();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please click on a cell first!");
+        }
     }
     public void deleteNumber() {
         int row = model.getLastClickedRow();

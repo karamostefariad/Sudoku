@@ -2,21 +2,20 @@ public class SudokuModel {
     private int[][] grid;
     private int lastClickedRow = -1;
     private int lastClickedCol = -1;
-    private final int[][] initialGrid = {
-            {5, 3, 0, 0, 7, 0, 0, 0, 0},
-            {6, 0, 0, 1, 9, 5, 0, 0, 0},
-            {0, 9, 8, 0, 0, 0, 0, 6, 0},
-            {8, 0, 0, 0, 6, 0, 0, 0, 3},
-            {4, 0, 0, 8, 0, 3, 0, 0, 1},
-            {7, 0, 0, 0, 2, 0, 0, 0, 6},
-            {0, 6, 0, 0, 0, 0, 2, 8, 0},
-            {0, 0, 0, 4, 1, 9, 0, 0, 5},
-            {0, 0, 0, 0, 8, 0, 0, 7, 9}
-    };
 
+    // Initialisation de la grille avec des zéros
     public SudokuModel() {
-        this.grid = new int[9][9];
+        grid = new int[9][9];
         initializeGrid();
+    }
+
+    // Méthode pour définir la grille avec une nouvelle valeur
+    public void setGrid(int[][] newGrid) {
+        if (newGrid.length == 9 && newGrid[0].length == 9) {
+            grid = newGrid;
+        } else {
+            throw new IllegalArgumentException("Invalid grid dimensions!");
+        }
     }
 
     // Méthode pour initialiser la grille avec des zéros

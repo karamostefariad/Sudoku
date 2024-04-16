@@ -8,12 +8,13 @@ public class SudokuWindow extends JFrame {
     private SudokuModel sudokuModel;
     private SudokuSolver sudokuSolver;
 
-    public SudokuWindow() {
+    public SudokuWindow(int[][] grid) {
         setTitle("Sudoku Grid");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         // Initialisation du modèle, de la vue et du solveur
         sudokuModel = new SudokuModel();
+        sudokuModel.setGrid(grid); // Utilisez setGrid pour initialiser le modèle avec la grille donnée
         sudokuSolver = new SudokuSolver(sudokuModel.getGrid());
         sudokuView = new SudokuView(sudokuModel, sudokuSolver);
 
@@ -38,8 +39,8 @@ public class SudokuWindow extends JFrame {
         });
 
         // Bouton pour sauvegarder la grille
-        JButton saveButton = new JButton("Save Grid");
-        saveButton.addActionListener(new ActionListener() {
+        JButton solveButton = new JButton("Solve Grid");
+        solveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 // Code pour sauvegarder la grille dans un fichier
@@ -52,7 +53,7 @@ public class SudokuWindow extends JFrame {
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
         buttonPanel.add(addNumberButton);
         buttonPanel.add(deleteButton);
-        buttonPanel.add(saveButton);
+        buttonPanel.add(solveButton);
 
         // Ajout de la vue et des boutons à la fenêtre
         getContentPane().add(sudokuView, BorderLayout.CENTER);
@@ -64,7 +65,8 @@ public class SudokuWindow extends JFrame {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new SudokuWindow();
+            int[][] grid = new int[9][9]; // Remplacez ceci par votre grille Sudoku
+            JFrame frame = new SudokuWindow(grid);
             frame.setVisible(true);
         });
     }
