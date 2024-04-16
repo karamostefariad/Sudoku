@@ -29,7 +29,8 @@ public class SudokuView extends JPanel {
                 int clickedRow = (mouseY - margin) / cellSize;
                 int clickedCol = (mouseX - margin) / cellSize;
 
-                if (isValidPosition(clickedRow, clickedCol)) {
+                // Vérifiez si la cellule est initiale avant de permettre l'édition
+                if (!model.isInitialCell(clickedRow, clickedCol)) {
                     model.setLastClickedCell(clickedRow, clickedCol);
                     repaint();
                 }
@@ -121,40 +122,43 @@ public class SudokuView extends JPanel {
 
     public void addUncertainButton() {
         int row = model.getLastClickedRow();
-                int col = model.getLastClickedCol();
-                if (isValidPosition(row, col)) {
-                    int[] values = new int[4];
-                    for (int i = 0; i < 4; i++) {
-                        String input = JOptionPane.showInputDialog("Enter uncertain number " + (i + 1) + " (1-9, 0 to stop):");
-                        if (input == null || input.isEmpty()) { // Vérifier si la chaîne est nulle ou vide (si l'utilisateur a appuyé sur "Cancel" ou a fermé la boîte de dialogue)
-                            break;
-                        }
-                        int value;
-                        try {
-                            value = Integer.parseInt(input); // Convertir la chaîne en entier
-                        } catch (NumberFormatException ex) {
-                            JOptionPane.showMessageDialog(null, "Invalid input! Please enter a valid number.");
-                            return; // Arrêter le traitement si la conversion échoue
-                        }
-                        if (value == 0) {
-                            break;
-                        }
-                        if (!isValidNumber(value)) {
-                            JOptionPane.showMessageDialog(null, "Invalid input! Please enter valid numbers (1-9).");
-                            return;
-                        }
-                        values[i] = value;
-                    }
-        
-                    for (int i = 0; i < 4; i++) {
-                        if (values[i] != 0) { // Ajouter cette vérification pour éviter de répéter l'affichage de la boîte de dialogue si le nombre est zéro
-                            model.getGrid()[row][col] |= (values[i] << (i * 4));
-                        }
-                    }
-                    repaint();
-                } else {
-                    JOptionPane.showMessageDialog(null, "Please click on a cell first!");
+        int col = model.getLastClickedCol();
+        if (isValidPosition(row, col)) {
+            int[] values = new int[4];
+            for (int i = 0; i < 4; i++) {
+                String input = JOptionPane.showInputDialog("Enter uncertain number " + (i + 1) + " (1-9, 0 to stop):");
+                if (input == null || input.isEmpty()) { // Vérifier si la chaîne est nulle ou vide (si l'utilisateur a appuyé sur "Cancel" ou a fermé la boîte de dialogue)
+                    break;
                 }
+                int value;
+                try {
+                    value = Integer.parseInt(input); // Convertir la chaîne en entier
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(null, "Invalid input! Please enter a valid number.");
+                    return; // Arrêter le traitement si la conversion échoue
+                }
+                if (value == 0) {
+                    break;
+                }
+                if (!isValidNumber(value)) {
+                    JOptionPane.showMessageDialog(null, "Invalid input! Please enter valid numbers (1-9).");
+                    return;
+                }
+                if (!model.canPlaceNumber(row, col, value)) {
+                    JOptionPane.showMessageDialog(null, "This number cannot be placed here due to conflicting placements.");
+                    return;
+                }
+                values[i] = value;
+            }
+            for (int i = 0; i < 4; i++) {
+                if (values[i] != 0) { // Ajouter cette vérification pour éviter de répéter l'affichage de la boîte de dialogue si le nombre est zéro
+                    model.getGrid()[row][col] |= (values[i] << (i * 4));
+                }
+            }
+            repaint();
+        } else {
+            JOptionPane.showMessageDialog(null, "Please click on a cell first!");
+        }
     }
 
     public void deleteNumber() {

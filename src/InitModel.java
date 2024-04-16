@@ -10,6 +10,7 @@ import javax.swing.Timer;
 
 public class InitModel {
     private int[][] grid;
+    private boolean[][] initialCells; // Nouvelle matrice pour marquer les cellules initiales
     private int lastClickedRow = -1;
     private int lastClickedCol = -1;
     private Timer timer;
@@ -22,6 +23,8 @@ public class InitModel {
 
     public InitModel(int[][] grid) {
         this.grid = grid;
+        initialCells = new boolean[9][9]; // Initialisation de la matrice des cellules initiales
+        markInitialCells(); // Appel de la méthode pour marquer les cellules initiales
         // Initialiser le timer
         timer = new Timer(1000, e -> {
             secondsElapsed++;
@@ -135,4 +138,19 @@ public class InitModel {
     public void setTimerLabel(JLabel timerLabel) {
         this.timerLabel = timerLabel;
     }
+
+    private void markInitialCells() {
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (grid[i][j] != 0) {
+                    initialCells[i][j] = true; // Marquer les cellules initiales comme true
+                }
+            }
+        }
+    }
+
+    public boolean isInitialCell(int row, int col) {
+        return initialCells[row][col]; // Méthode pour vérifier si une cellule est initiale
+    }
+    
 }
