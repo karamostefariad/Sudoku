@@ -13,9 +13,9 @@ public class InitModel {
     private boolean[][] initialCells; // Nouvelle matrice pour marquer les cellules initiales
     private int lastClickedRow = -1;
     private int lastClickedCol = -1;
-    private Timer timer;
-    private int secondsElapsed;
+    private long startTimeNano; // Temps de début en nanosecondes
     private JLabel timerLabel;
+    private Timer timer;
 
     public InitModel() {
             this(new int[9][9]);
@@ -25,15 +25,6 @@ public class InitModel {
         this.grid = grid;
         initialCells = new boolean[9][9]; // Initialisation de la matrice des cellules initiales
         markInitialCells(); // Appel de la méthode pour marquer les cellules initiales
-        // Initialiser le timer
-        timer = new Timer(1000, e -> {
-            secondsElapsed++;
-            // Calculer les minutes et les secondes
-            int minutes = secondsElapsed / 60;
-            int seconds = secondsElapsed % 60;
-            // Mettre à jour le label du timer
-            timerLabel.setText("Time: " + minutes + ":" + String.format("%02d", seconds));
-        });
     }
 
     public int[][] getGrid() {
@@ -55,7 +46,7 @@ public class InitModel {
 
     public void initGrid(int[][] initialGrid) {
         if (initialGrid.length != 9 || initialGrid[0].length != 9) {
-            throw new IllegalArgumentException("Initial grid must be a 9x9 array");
+            throw new IllegalArgumentException("La grille initiale doit être une aire de 9x9");
         }
         grid = initialGrid;
     }
@@ -89,6 +80,11 @@ public class InitModel {
         }
         return true;
     }
+
+    /**
+     * 
+     * @return
+     */
     public boolean solveAutomatically() {
         // Recherche d'une case vide dans la grille
         int[] emptyCell = findEmptyCell();
@@ -132,7 +128,22 @@ public class InitModel {
         return null; // Aucune case vide trouvée
     }
     public void startTimer() {
+        startTimeNano = System.nanoTime(); // Enregistrer le temps de début
+        Timer timer = new Timer(1000, e -> {
+            long elapsedTimeNano = System.nanoTime() - startTimeNano; // Calculer le temps écoulé en nanosecondes
+            long elapsedTimeSeconds = elapsedTimeNano / 1_000_000_000; // Convertir les nanosecondes en secondes
+            long minutes = elapsedTimeSeconds / 60; // Calculer les minutes
+            long seconds = elapsedTimeSeconds % 60; // Calculer les secondes restantes
+            timerLabel.setText("Temps: " + minutes + " minute(s) " + seconds + " seconde(s)");   
+        });
         timer.start();
+    } 
+    
+    // Méthode pour arrêter le timer
+    public void stopTimer() {
+        if (timer != null && timer.isRunning()) {
+            timer.stop();
+        }
     }
 
     public void setTimerLabel(JLabel timerLabel) {

@@ -60,14 +60,25 @@ public class SudokuView extends JPanel {
         });
         
 
+        // Ajout d'un écouteur d'événements au bouton "Solve"
         solveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                // Utiliser l'instance de SudokuSolver pour résoudre le Sudoku
-                if (solver.solve()) { // Utilise SudokuSolver pour résoudre le Sudoku
-                    repaint();
+                // Vérifier si toutes les cases sont remplies
+                if (allCellsFilled()) {
+                    // Utiliser l'instance de SudokuSolver pour résoudre le Sudoku
+                    if (solver.solve()) {
+                        repaint();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "No solution exists for this Sudoku!");
+                    }
+                    // Vérifier si le Sudoku est résolu
+                    if (allCellsFilled() && solver.isSolved()) {
+                        JOptionPane.showMessageDialog(null, "Congratulations! Sudoku solved!");
+                        model.stopTimer(); // Arrêter le timer
+                    }
                 } else {
-                    JOptionPane.showMessageDialog(null, "No solution exists for this Sudoku!");
+                    JOptionPane.showMessageDialog(null, "Please fill all cells before solving!");
                 }
             }
         });
@@ -240,5 +251,18 @@ public class SudokuView extends JPanel {
     // Méthode pour ajouter un écouteur d'événements pour le bouton "Solve"
     public void addSolveListener(ActionListener listener) {
         solveButton.addActionListener(listener);
+    }
+
+    // Méthode pour vérifier si toutes les cases sont remplies
+    private boolean allCellsFilled() {
+        int[][] grid = model.getGrid();
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (grid[i][j] == 0) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }

@@ -22,7 +22,7 @@ public class SudokuWindow extends JFrame {
         getContentPane().add(sudokuView, BorderLayout.CENTER);
 
         // Initialisation du JLabel pour afficher le temps écoulé
-        timerLabel = new JLabel("Time: 0:00", SwingConstants.CENTER);
+        timerLabel = new JLabel("Temps: 0:00", SwingConstants.CENTER);
         initModel.setTimerLabel(timerLabel);
         getContentPane().add(timerLabel, BorderLayout.NORTH);
 

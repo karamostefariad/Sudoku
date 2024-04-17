@@ -56,8 +56,15 @@ public class InitView extends JPanel {
         saveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                SaveGrid saveGrid = new SaveGrid(model); // Créer une instance de SaveGrid
-                saveGrid.saveGridToFile(); // Appeler la méthode saveGridToFile
+                // Vérifier si le Sudoku a été résolu avec succès
+                if (model.solveAutomatically()) {
+                    // Le Sudoku a été résolu avec succès, permettre l'enregistrement
+                    SaveGrid saveGrid = new SaveGrid(model);
+                    saveGrid.saveGridToFile(); // Appeler la méthode saveGridToFile
+                } else {
+                    // Le Sudoku n'a pas été résolu avec succès, afficher un message d'erreur
+                    JOptionPane.showMessageDialog(null, "Cannot save the grid until the Sudoku is successfully solved!");
+                }
             }
         });
     
@@ -78,7 +85,10 @@ public class InitView extends JPanel {
         buttonPanel.add(saveButton);
         add(buttonPanel, BorderLayout.EAST);
     }
-    //Paramètrage du bouton addNumberButton
+
+    /**
+     * Paramètrage du bouton addNumberButton
+     */
     public void addNumberButton() {
         int row = model.getLastClickedRow();
         int col = model.getLastClickedCol();
@@ -109,7 +119,9 @@ public class InitView extends JPanel {
         }
     }
 
-    //Paramètrage du bouton deleteNumber
+    /**
+     * Paramètrage du bouton deleteNumber
+     */
     public void deleteNumber() {
         int row = model.getLastClickedRow();
         int col = model.getLastClickedCol();
@@ -121,7 +133,9 @@ public class InitView extends JPanel {
         }
     }
 
-    // Méthode pour dessiner la grille Sudoku
+    /**
+     * Méthode pour dessiner la grille Sudoku
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -159,12 +173,21 @@ public class InitView extends JPanel {
         }
     }
 
-    // Méthode pour vérifier la validité de la position de la cellule
+    /**
+     * Méthode pour vérifier la validité de la position de la cellule
+     * @param row
+     * @param col
+     * @return
+     */
     public boolean isValidPosition(int row, int col) {
         return row >= 0 && row < 9 && col >= 0 && col < 9;
     }
 
-    // Méthode pour vérifier la validité du nombre entré
+    /**
+     * Méthode pour vérifier la validité du nombre entré
+     * @param value
+     * @return
+     */
     public boolean isValidNumber(int value) {
         return value >= 1 && value <= 9;
     }

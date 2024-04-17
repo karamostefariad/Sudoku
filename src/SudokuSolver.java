@@ -54,4 +54,15 @@ public class SudokuSolver {
                     return true;
         return false;
     }
+
+    public boolean isSolved() {
+        for (int row = 0; row < 9; row++) {
+            for (int col = 0; col < 9; col++) {
+                if (grid[row][col] == 0) {
+                    return false; // Si une case est vide, le solver n'est pas activé.
+                }
+            }
+        }
+        return true; // Toutes les cases sont remplies, le solver est activé.
+    }
 }
