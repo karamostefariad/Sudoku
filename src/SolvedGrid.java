@@ -18,17 +18,6 @@ public class SolvedGrid extends JFrame {
 
         mainPanel.add(view, BorderLayout.CENTER);
 
-        JButton mainMenuButton = new JButton("Main Menu");
-        mainMenuButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                setVisible(false);
-                MainMenu mainMenu = new MainMenu();
-                mainMenu.setVisible(true);
-            }
-        });
-        mainPanel.add(mainMenuButton, BorderLayout.SOUTH);
-
         add(mainPanel);
         pack();
         setLocationRelativeTo(null);

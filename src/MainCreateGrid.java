@@ -1,3 +1,8 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 /**
  * La classe <code>CreateGrid</code> est utilisée afficher une fenêtre de choix :
  * -Importer un fichier contenant une grille.
@@ -7,13 +12,8 @@
  * @author Matéo Siuda
  * @author Riad Kara-Mostefa
  */
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-public class CreateGrid extends JFrame {
-    public CreateGrid() {
+public class MainCreateGrid extends JFrame {
+    public MainCreateGrid() {
         setTitle("Sudoku Menu");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
@@ -52,6 +52,6 @@ public class CreateGrid extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(CreateGrid::new);
+        SwingUtilities.invokeLater(MainCreateGrid::new);
     }
 }

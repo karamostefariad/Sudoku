@@ -1,9 +1,16 @@
-# If the first argument is "run"...
-ifeq (run,$(firstword $(MAKECMDGOALS)))
-  # use the rest as arguments for "run"
-  RUN_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+# If the first argument is "play" or "create"...
+ifeq (play,$(firstword $(MAKECMDGOALS)))
+  # use the rest as arguments for "play"
+  PLAY_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
   # ...and turn them into do-nothing targets
-  $(eval $(RUN_ARGS):;@:)
+  $(eval $(PLAY_ARGS):;@:)
+endif
+
+ifeq (create,$(firstword $(MAKECMDGOALS)))
+  # use the rest as arguments for "create"
+  CREATE_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+  # ...and turn them into do-nothing targets
+  $(eval $(CREATE_ARGS):;@:)
 endif
 
 ### VARIABLES ###
@@ -24,10 +31,21 @@ $(OUTDIR)/%.class : $(SRCDIR)/%.java
 
 $(OUTDIR)/Main.class : $(OFILES)
 
+$(OUTDIR)/MainCreateGrid.class : $(SRCDIR)/MainCreateGrid.java
+	@mkdir -p $(@D)
+	${JC} ${JCFLAGS} -cp $(SRCDIR) -d $(@D) $<
+
+$(OUTDIR)/MainPlayGrid.class : $(SRCDIR)/MainPlayGrid.java
+	@mkdir -p $(@D)
+	${JC} ${JCFLAGS} -cp $(SRCDIR) -d $(@D) $<
+
 ### REGLES OPTIONNELLES ###
 
-run : $(OUTDIR)/Main.class
-	${JVM} -cp $(OUTDIR) Main $(RUN_ARGS)
+create : $(OUTDIR)/MainCreateGrid.class
+	${JVM} -cp $(OUTDIR) MainCreateGrid $(CREATE_ARGS)
+
+play : $(OUTDIR)/MainPlayGrid.class
+	${JVM} -cp $(OUTDIR) MainPlayGrid $(PLAY_ARGS)
 
 clean :
 	-rm -rf $(OUTDIR)
@@ -36,6 +54,6 @@ mrproper : clean $(OUTDIR)/Main.class
 
 ### BUTS FACTICES ###
 
-.PHONY : run clean mrproper
+.PHONY : play create clean mrproper
 
 ### FIN ###

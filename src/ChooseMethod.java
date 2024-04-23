@@ -1,3 +1,7 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
 /**
  * La classe <code>ChooseMethod</code> est utilisée pour créer la fenêtre de choix de la méthode de résolution du sudoku.
  * Elle peut être :
@@ -8,10 +12,6 @@
  * @author Matéo Siuda
  * @author Riad Kara-Mostefa
  */
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
-
 public class ChooseMethod extends JFrame {
     /**
      * Composante du bouton Manuelle.
@@ -79,8 +79,6 @@ public class ChooseMethod extends JFrame {
                 } else {
                     JOptionPane.showMessageDialog(null, "Pas de solution trouvé, retour au menu principal");
                     dispose();
-                    MainMenu mainMenu = new MainMenu();
-                    mainMenu.setVisible(true);
                 }
             }
         });

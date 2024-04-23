@@ -55,8 +55,6 @@ private void closeGridWindow() {
     for (Window window : windows) {
         window.dispose(); // Fermer toutes les fenêtres
     }
-    MainMenu mainMenu = new MainMenu(); // Instancier MainMenu
-    mainMenu.setVisible(true); // Afficher MainMenu
 }
 
     public void importGridFromFile() {

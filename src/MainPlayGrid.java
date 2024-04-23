@@ -1,31 +1,16 @@
 import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
 import java.io.*;
 import java.util.Arrays;
 
-public class LoadGrid extends JFrame {
+public class MainPlayGrid extends JFrame {
     private InitModel initModel;
 
-    public LoadGrid() {
+    public MainPlayGrid() {
         setTitle("Load Grid");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        JPanel mainPanel = new JPanel(new GridLayout(1, 1));
-
-        JButton importButton = new JButton("Import File");
-        importButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                importGridFromFile();
-            }
-        });
-        mainPanel.add(importButton);
-
-        add(mainPanel);
-        pack();
-        setLocationRelativeTo(null);
-        setVisible(true);
+        // Ouvrir le JFileChooser automatiquement au démarrage
+        SwingUtilities.invokeLater(this::importGridFromFile);
     }
 
     private void importGridFromFile() {
@@ -68,10 +53,13 @@ public class LoadGrid extends JFrame {
             } catch (IOException ex) {
                 JOptionPane.showMessageDialog(this, "Error importing grid: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
             }
+        } else {
+            // Si aucun fichier n'est sélectionné, quitter l'application
+            System.exit(0);
         }
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new LoadGrid());
+        SwingUtilities.invokeLater(MainPlayGrid::new);
     }
 }
