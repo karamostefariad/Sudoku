@@ -6,7 +6,6 @@
  * @author Riad Kara-Mostefa
  */
 import javax.swing.*;
-import javax.swing.Timer;
 
 public class InitModel {
     private int[][] grid;

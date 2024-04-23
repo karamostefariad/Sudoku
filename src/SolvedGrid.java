@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 
 public class SolvedGrid extends JFrame {
     private InitModel initModel;

@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
 
 /**
  * La classe <code>ChooseMethod</code> est utilisée pour créer la fenêtre de choix de la méthode de résolution du sudoku.
@@ -46,42 +45,11 @@ public class ChooseMethod extends JFrame {
         JPanel mainPanel = new JPanel(new GridLayout(2, 1));
 
         manualButton = new JButton("Méthode Manuelle");
-        manualButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Créer une nouvelle fenêtre avec une grille vide du modèle Sudoku MVC
-                setVisible(false);
-                SudokuSolver solver = new SudokuSolver(initModel.getGrid());
-                SudokuView view = new SudokuView(initModel, solver);
-                SudokuController controller = new SudokuController(initModel, view, solver);
-                SudokuWindow sudokuWindow = new SudokuWindow(initModel);
-                sudokuWindow.setVisible(true);
-            }
-        });
+        manualButton.addActionListener(new ManualButtonListener(initModel));
         mainPanel.add(manualButton);
 
         autoButton = new JButton("Auto Solve");
-        autoButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Résoudre automatiquement le Sudoku et mesurer le temps
-                long startTime = System.nanoTime();
-                boolean solved = initModel.solveAutomatically();
-                long endTime = System.nanoTime();
-                long elapsedTime = (endTime - startTime) / 1_000_000; // Convertir en millisecondes
-
-                if (solved) {
-                    JOptionPane.showMessageDialog(null, "Sudoku résolu en " + elapsedTime + " millisecondes");
-                    // Ouvrir la fenêtre avec la grille résolue
-                    setVisible(false);
-                    SolvedGrid solvedGrid = new SolvedGrid(initModel);
-                    solvedGrid.setVisible(true);
-                } else {
-                    JOptionPane.showMessageDialog(null, "Pas de solution trouvé, retour au menu principal");
-                    dispose();
-                }
-            }
-        });
+        autoButton.addActionListener(new AutoButtonListener(initModel));
         mainPanel.add(autoButton);
 
         add(mainPanel);
