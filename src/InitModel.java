@@ -98,6 +98,7 @@ public class InitModel {
         int[] emptyCell = findEmptyCell();
         if (emptyCell == null) {
             // La grille est remplie, donc le Sudoku est résolu
+            stopTimer();
             return true;
         }
 
