@@ -3,9 +3,7 @@ import java.awt.*;
 
 /**
  * La classe <code>ChooseMethod</code> est utilisée pour créer la fenêtre de choix de la méthode de résolution du sudoku.
- * Elle peut être :
- * - Manuelle
- * - Automatique
+ * Elle permet à l'utilisateur de choisir entre une méthode de résolution manuelle ou automatique.
  *  
  * @version 1.0
  * @author Matéo Siuda
@@ -13,23 +11,24 @@ import java.awt.*;
  */
 public class ChooseMethod extends JFrame {
     /**
-     * Composante du bouton Manuelle.
+     * Composant du bouton "Méthode manuelle".
      */
     private JButton manualButton;
 
     /**
-     * Composante du bouton Automatique.
+     * Composant du bouton "Méthode automatique".
      */
     private JButton autoButton;
 
     /**
-     * Fait appel au modèle du MVC.
+     * Référence au modèle du MVC.
      */
     private InitModel initModel;
 
     /**
-     * Classe qui défini les boutons.
-     * @param initModel
+     * Constructeur de la classe <code>ChooseMethod</code>.
+     * 
+     * @param initModel Le modèle du MVC.
      */
     public ChooseMethod(InitModel initModel) {
         this.initModel = initModel;
@@ -37,18 +36,14 @@ public class ChooseMethod extends JFrame {
         setTitle("Choissisez une méthode");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        /**
-         * Création de deux boutons afin de choisir la méthode d'execution du sudoku.
-         * - Méthode Manuelle : C'est l'utilisateur qui résoud le sudoku.
-         * - Méthode Automatique : C'est le programme qui résoud le sudoku.
-         */
+        // Création des boutons pour choisir la méthode de résolution
         JPanel mainPanel = new JPanel(new GridLayout(2, 1));
 
-        manualButton = new JButton("Méthode Manuelle");
+        manualButton = new JButton("Méthode manuelle");
         manualButton.addActionListener(new ManualButtonListener(initModel));
         mainPanel.add(manualButton);
 
-        autoButton = new JButton("Auto Solve");
+        autoButton = new JButton("Méthode automatique");
         autoButton.addActionListener(new AutoButtonListener(initModel));
         mainPanel.add(autoButton);
 
@@ -58,6 +53,11 @@ public class ChooseMethod extends JFrame {
         setVisible(true);
     }
 
+    /**
+     * Méthode principale pour lancer l'application.
+     * 
+     * @param args Les arguments de la ligne de commande.
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new ChooseMethod(new InitModel()));
     }

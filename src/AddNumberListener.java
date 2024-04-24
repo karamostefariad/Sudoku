@@ -12,8 +12,8 @@ import javax.swing.JPanel;
  * @author Riad Kara-Mostefa
  */
 public class AddNumberListener implements ActionListener {
-    private JPanel view; //La vue associé à l'écouteur, JPanel car on l'utilise dans InitView et SudokuView.
-    private InitModel model; //Le modèle associé à l'écouteur.
+    private JPanel view; // La vue associé à l'écouteur, JPanel car on l'utilise dans InitView et SudokuView.
+    private InitModel model; // Le modèle associé à l'écouteur.
 
     /**
      * Constructeur de la classe <code>AddNumberListener</code>.

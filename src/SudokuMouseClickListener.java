@@ -19,10 +19,13 @@ public class SudokuMouseClickListener extends MouseAdapter {
         int mouseY = e.getY();
         int clickedRow = (mouseY - view.margin) / view.cellSize;
         int clickedCol = (mouseX - view.margin) / view.cellSize;
-
+    
         if (SudokuUtils.isValidPosition(clickedRow, clickedCol)) {
-            model.setLastClickedCell(clickedRow, clickedCol);
-            view.repaint();
+            // Vérifiez si la cellule est initiale avant de permettre l'édition
+            if (!model.isInitialCell(clickedRow, clickedCol)) {
+                model.setLastClickedCell(clickedRow, clickedCol);
+                view.repaint();
+            }
         }
-    }
+    }    
 }
