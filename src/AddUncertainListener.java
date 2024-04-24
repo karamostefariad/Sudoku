@@ -42,8 +42,14 @@ public class AddUncertainListener implements ActionListener {
                 if (value == 0) {
                     break;
                 }
+                // Vérifier si le nombre saisi est valide
                 if (!SudokuUtils.isValidNumber(value)) {
                     JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.");
+                    return;
+                }
+                // Vérifier si le nombre peut être placé à cette position
+                if (!model.canPlaceNumber(row, col, value)) {
+                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.");
                     return;
                 }
                 values[i] = value;

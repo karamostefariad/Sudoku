@@ -1,25 +1,34 @@
+import javax.swing.*;
+
 /**
- * La classe <code>InitModel</code> est utilisée pour la le model de InitWindow.
- *  
+ * La classe <code>InitModel</code> représente le modèle associé à la fenêtre d'initialisation et de réalisation (<code>InitWindow</code>, <code>SudokuWindow</code>) du Sudoku.
+ * Elle gère les données et la logique métier de l'application, telles que la grille de Sudoku, les cellules initiales, le temps écoulé, etc.
+ * 
  * @version 1.0
  * @author Matéo Siuda
  * @author Riad Kara-Mostefa
  */
-import javax.swing.*;
-
 public class InitModel {
-    private int[][] grid;
-    private boolean[][] initialCells; // Nouvelle matrice pour marquer les cellules initiales
-    private int lastClickedRow = -1;
-    private int lastClickedCol = -1;
+    private int[][] grid; // La grille de Sudoku
+    private boolean[][] initialCells; // Matrice pour marquer les cellules initiales
+    private int lastClickedRow = -1; // Dernière ligne cliquée
+    private int lastClickedCol = -1; // Dernière colonne cliquée
     private long startTimeNano; // Temps de début en nanosecondes
-    private JLabel timerLabel;
-    private Timer timer;
+    private JLabel timerLabel; // Étiquette pour afficher le temps écoulé
+    private Timer timer; // Timer pour mesurer le temps écoulé
 
+    /**
+     * Constructeur de la classe <code>InitModel</code> avec une grille vide.
+     */
     public InitModel() {
-            this(new int[9][9]);
+            this(new int[9][9]); // Appel du constructeur surchargé avec une grille vide
         }
 
+    /**
+     * Constructeur de la classe <code>InitModel</code> avec une grille spécifiée.
+     * 
+     * @param grid La grille de Sudoku.
+     */
     public InitModel(int[][] grid) {
         this.grid = grid;
         initialCells = new boolean[9][9]; // Initialisation de la matrice des cellules initiales
