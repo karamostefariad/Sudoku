@@ -63,6 +63,16 @@ public class SaveGrid extends JFrame {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(null, "Lecture fichier impossible.", "Erreur", JOptionPane.ERROR_MESSAGE);
         }
+        // Ajout de l'extension ".gri" au nom du fichier
+        String filePath = file.getAbsolutePath();
+        if (!filePath.toLowerCase().endsWith(".gri")) {
+            File newFile = new File(filePath + ".gri");
+            if (file.renameTo(newFile)) {
+                file = newFile;
+            } else {
+                JOptionPane.showMessageDialog(null, "Impossible de renommer le fichier avec l'extension .gri.", "Erreur", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 
     /**
