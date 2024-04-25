@@ -44,12 +44,12 @@ public class AddUncertainListener implements ActionListener {
                 }
                 // Vérifier si le nombre saisi est valide
                 if (!SudokuUtils.isValidNumber(value)) {
-                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.");
+                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Vérifier si le nombre peut être placé à cette position
                 if (!model.canPlaceNumber(row, col, value)) {
-                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.");
+                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 values[i] = value;
@@ -61,7 +61,7 @@ public class AddUncertainListener implements ActionListener {
             }
             view.repaint(); // Rafraîchit la vue
         } else {
-            JOptionPane.showMessageDialog(null, "Please click on a cell first!");
+            JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!", "Erreur", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

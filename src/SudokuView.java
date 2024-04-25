@@ -2,11 +2,19 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+/**
+ * La classe <code>SudokuView</code> représente la vue graphique de la grille Sudoku.
+ * Cette vue permet à l'utilisateur d'interagir avec la grille en ajoutant ou en supprimant des nombres.
+ * 
+ * @version 1.0
+ * @author Matéo Siuda
+ * @author Riad Kara-Mostefa
+ */
 public class SudokuView extends JPanel {
-    private InitModel model;
-    private SudokuSolver solver; // Instance de SudokuSolver
-    public int cellSize = 50;
-    public int margin = 20;
+    private InitModel model; // Le modèle de la grille Sudoku
+    private SudokuSolver solver; // L'instance de SudokuSolver pour résoudre la grille
+    public int cellSize = 50; // Taille de chaque cellule de la grille
+    public int margin = 20; // Marge autour de la grille
 
     // Déclaration des boutons en tant que champs de classe
     private JButton addNumberButton;
@@ -14,34 +22,41 @@ public class SudokuView extends JPanel {
     private JButton solveButton;
     private JButton deleteButton;
 
-    public SudokuView(InitModel model, SudokuSolver solver) { // Prend un SudokuSolver en paramètre
+    /**
+     * Constructeur de la classe <code>SudokuView</code>.
+     * Initialise la vue graphique de la grille Sudoku.
+     * 
+     * @param model Le modèle de la grille Sudoku.
+     * @param solver L'instance de SudokuSolver pour résoudre la grille.
+     */
+    public SudokuView(InitModel model, SudokuSolver solver) {
         this.model = model;
-        this.solver = solver; // Initialise l'instance de SudokuSolver
-        setPreferredSize(new Dimension(1000, 800));
-        setBackground(Color.WHITE);
+        this.solver = solver;
+        setPreferredSize(new Dimension(1000, 800)); // Taille préférée de la vue
+        setBackground(Color.WHITE); // Couleur de fond de la vue
 
         // Ajout d'un écouteur de clic de souris pour détecter la position cliquée
         addMouseListener(new SudokuMouseClickListener(model, this));
 
         // Initialisation des boutons
-        addNumberButton = new JButton("Add Number");
-        addUncertainButton = new JButton("Add Uncertain Numbers");
-        solveButton = new JButton("Solve");
-        deleteButton = new JButton("Delete Number");
+        addNumberButton = new JButton("Ajouter un nombre");
+        addUncertainButton = new JButton("Ajouter des nombres incertains");
+        deleteButton = new JButton("Supprimer un nombre");
+        solveButton = new JButton("Fini");
 
         // Ajout des écouteurs d'événements aux boutons
         addNumberButton.addActionListener(new AddNumberListener(this, model));
         addUncertainButton.addActionListener(new AddUncertainListener(model, this));
-        solveButton.addActionListener(new SolveListener(model, this, solver));
         deleteButton.addActionListener(new DeleteNumberListener(model, this));
+        solveButton.addActionListener(new SolveListener(model, this, solver));
 
         // Ajout des boutons au panneau latéral
         setLayout(new BorderLayout());
         JPanel buttonPanel = new JPanel(new GridLayout(4, 1));
         buttonPanel.add(addNumberButton);
         buttonPanel.add(addUncertainButton);
-        buttonPanel.add(solveButton);
         buttonPanel.add(deleteButton);
+        buttonPanel.add(solveButton);
         add(buttonPanel, BorderLayout.EAST);
     }
 

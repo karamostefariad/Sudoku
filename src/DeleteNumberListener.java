@@ -44,7 +44,7 @@ public class DeleteNumberListener implements ActionListener {
                 // Actualiser la vue
                 view.repaint();
             } else {
-                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!");
+                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!", "Avertissement", JOptionPane.WARNING_MESSAGE);
             }
         }
         if (view instanceof InitView) {
@@ -57,7 +57,7 @@ public class DeleteNumberListener implements ActionListener {
                 // Actualiser la vue
                 view.repaint();
             } else {
-                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!");
+                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!", "Avertissement", JOptionPane.WARNING_MESSAGE);
             }
         }
     }

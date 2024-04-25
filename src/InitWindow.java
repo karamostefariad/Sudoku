@@ -23,7 +23,7 @@ public class InitWindow extends JFrame {
     public InitWindow(InitModel initModel) {
         this.initModel = initModel; // Initialisation du modèle
 
-        setTitle("Sudoku Grid"); // Définition du titre de la fenêtre
+        setTitle("Initialisation de la grille de Sudoku"); // Définition du titre de la fenêtre
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Fermeture de l'application lors de la fermeture de la fenêtre
 
         // Initialisation de la vue et du solveur

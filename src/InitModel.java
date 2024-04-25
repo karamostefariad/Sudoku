@@ -1,9 +1,7 @@
-import javax.swing.*;
-
 /**
  * La classe <code>InitModel</code> représente le modèle associé à la fenêtre d'initialisation et de réalisation (<code>InitWindow</code>, <code>SudokuWindow</code>) du Sudoku.
  * Elle gère les données et la logique métier de l'application, telles que la grille de Sudoku, les cellules initiales, le temps écoulé, etc.
- * 
+ *
  * @version 1.0
  * @author Matéo Siuda
  * @author Riad Kara-Mostefa
@@ -13,20 +11,17 @@ public class InitModel {
     private boolean[][] initialCells; // Matrice pour marquer les cellules initiales
     private int lastClickedRow = -1; // Dernière ligne cliquée
     private int lastClickedCol = -1; // Dernière colonne cliquée
-    private long startTimeNano; // Temps de début en nanosecondes
-    private JLabel timerLabel; // Étiquette pour afficher le temps écoulé
-    private Timer timer; // Timer pour mesurer le temps écoulé
 
     /**
      * Constructeur de la classe <code>InitModel</code> avec une grille vide.
      */
     public InitModel() {
-            this(new int[9][9]); // Appel du constructeur surchargé avec une grille vide
-        }
+        this(new int[9][9]); // Appel du constructeur surchargé avec une grille vide
+    }
 
     /**
      * Constructeur de la classe <code>InitModel</code> avec une grille spécifiée.
-     * 
+     *
      * @param grid La grille de Sudoku.
      */
     public InitModel(int[][] grid) {
@@ -37,7 +32,7 @@ public class InitModel {
 
     /**
      * Récupère la grille de Sudoku.
-     * 
+     *
      * @return La grille de Sudoku.
      */
     public int[][] getGrid() {
@@ -46,7 +41,7 @@ public class InitModel {
 
     /**
      * Récupère le numéro de la dernière ligne cliquée.
-     * 
+     *
      * @return Le numéro de la dernière ligne cliquée.
      */
     public int getLastClickedRow() {
@@ -55,7 +50,7 @@ public class InitModel {
 
     /**
      * Récupère le numéro de la dernière colonne cliquée.
-     * 
+     *
      * @return Le numéro de la dernière colonne cliquée.
      */
     public int getLastClickedCol() {
@@ -64,7 +59,7 @@ public class InitModel {
 
     /**
      * Définit la dernière cellule cliquée.
-     * 
+     *
      * @param row La ligne de la cellule cliquée.
      * @param col La colonne de la cellule cliquée.
      */
@@ -75,7 +70,7 @@ public class InitModel {
 
     /**
      * Initialise la grille avec une grille initiale spécifiée.
-     * 
+     *
      * @param initialGrid La grille initiale de Sudoku.
      * @throws IllegalArgumentException Si la grille initiale n'est pas de taille 9x9.
      */
@@ -86,10 +81,11 @@ public class InitModel {
         grid = initialGrid;
     }
 
-    /** Méthode pour vérifier si un nombre peut être placé à une position donnée.
-     * 
-     * @param row La ligne de la position.
-     * @param col La colonne de la position.
+    /**
+     * Méthode pour vérifier si un nombre peut être placé à une position donnée.
+     *
+     * @param row    La ligne de la position.
+     * @param col    La colonne de la position.
      * @param number Le nombre à placer.
      * @return Si oui ou non le nombre peut être placé.
      */
@@ -121,7 +117,7 @@ public class InitModel {
 
     /**
      * Résout automatiquement le Sudoku.
-     * 
+     *
      * @return Si le Sudoku a été résolu ou non.
      */
     public boolean solveAutomatically() {
@@ -129,7 +125,6 @@ public class InitModel {
         int[] emptyCell = findEmptyCell();
         if (emptyCell == null) {
             // La grille est remplie, donc le Sudoku est résolu
-            stopTimer();
             return true;
         }
 
@@ -158,8 +153,18 @@ public class InitModel {
     }
 
     /**
+     * Vérifie si la grille actuelle peut être résolue sans placer les nombres de solution dans la grille.
+     *
+     * @return Si la grille est résoluble sans placer les numéros de solution dans la grille.
+     */
+    public boolean isSolvable() {
+        int[][] tempGrid = copyGrid(grid);
+        return solveSudoku(tempGrid);
+    }
+
+    /**
      * Trouve la première case vide dans la grille.
-     * 
+     *
      * @return Les coordonnées de la première case vide sous forme de tableau {row, col}.
      */
     private int[] findEmptyCell() {
@@ -171,39 +176,6 @@ public class InitModel {
             }
         }
         return null; // Aucune case vide trouvée
-    }
-
-    /**
-     * Démarre le timer pour mesurer le temps écoulé.
-     */
-    public void startTimer() {
-        startTimeNano = System.nanoTime(); // Enregistrer le temps de début
-        Timer timer = new Timer(1000, e -> {
-            long elapsedTimeNano = System.nanoTime() - startTimeNano; // Calculer le temps écoulé en nanosecondes
-            long elapsedTimeSeconds = elapsedTimeNano / 1_000_000_000; // Convertir les nanosecondes en secondes
-            long minutes = elapsedTimeSeconds / 60; // Calculer les minutes
-            long seconds = elapsedTimeSeconds % 60; // Calculer les secondes restantes
-            timerLabel.setText("Temps: " + minutes + " minute(s) " + seconds + " seconde(s)");   
-        });
-        timer.start();
-    } 
-    
-    /**
-     * Arrête le timer.
-     */
-    public void stopTimer() {
-        if (timer != null && timer.isRunning()) {
-            timer.stop();
-        }
-    }
-
-    /**
-     * Définit l'étiquette du timer.
-     * 
-     * @param timerLabel L'étiquette pour afficher le temps écoulé.
-     */
-    public void setTimerLabel(JLabel timerLabel) {
-        this.timerLabel = timerLabel;
     }
 
     /**
@@ -221,7 +193,7 @@ public class InitModel {
 
     /**
      * Vérifie si une cellule donnée est une cellule initiale.
-     * 
+     *
      * @param row La ligne de la cellule.
      * @param col La colonne de la cellule.
      * @return Si la cellule est initiale ou non.
@@ -229,5 +201,94 @@ public class InitModel {
     public boolean isInitialCell(int row, int col) {
         return initialCells[row][col]; // Méthode pour vérifier si une cellule est initiale
     }
-    
+
+    /**
+     * Vérifie si le Sudoku est résolvable.
+     *
+     * @param grid La grille de Sudoku.
+     * @return Si le Sudoku est résolvable.
+     */
+    private boolean solveSudoku(int[][] grid) {
+        return solveSudokuHelper(grid, 0, 0);
+    }
+
+    /**
+     * Aide à résoudre le Sudoku.
+     *
+     * @param grid La grille de Sudoku.
+     * @param row  La ligne actuelle.
+     * @param col  La colonne actuelle.
+     * @return Si le Sudoku est résolvable.
+     */
+    private boolean solveSudokuHelper(int[][] grid, int row, int col) {
+        if (row == 9) {
+            row = 0;
+            if (++col == 9) {
+                return true; // Toutes les cases ont été remplies avec succès
+            }
+        }
+        if (grid[row][col] != 0) {
+            // Case déjà remplie, passer à la suivante
+            return solveSudokuHelper(grid, row + 1, col);
+        }
+        for (int num = 1; num <= 9; num++) {
+            if (canPlaceNumber(grid, row, col, num)) {
+                grid[row][col] = num;
+                if (solveSudokuHelper(grid, row + 1, col)) {
+                    return true;
+                }
+                grid[row][col] = 0; // Réinitialiser la case si le nombre ne fonctionne pas
+            }
+        }
+        return false; // Aucune valeur possible n'a résolu le Sudoku
+    }
+
+    /**
+     * Vérifie si un nombre peut être placé à une position donnée dans le Sudoku.
+     *
+     * @param grid  La grille de Sudoku.
+     * @param row   La ligne de la position.
+     * @param col   La colonne de la position.
+     * @param num   Le nombre à placer.
+     * @return Si le nombre peut être placé.
+     */
+    private boolean canPlaceNumber(int[][] grid, int row, int col, int num) {
+        // Vérifier la ligne
+        for (int j = 0; j < 9; j++) {
+            if (grid[row][j] == num) {
+                return false;
+            }
+        }
+        // Vérifier la colonne
+        for (int i = 0; i < 9; i++) {
+            if (grid[i][col] == num) {
+                return false;
+            }
+        }
+        // Vérifier la région
+        int regionRowStart = (row / 3) * 3;
+        int regionColStart = (col / 3) * 3;
+        for (int i = regionRowStart; i < regionRowStart + 3; i++) {
+            for (int j = regionColStart; j < regionColStart + 3; j++) {
+                if (grid[i][j] == num) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Copie la grille de Sudoku.
+     *
+     * @param grid La grille de Sudoku à copier.
+     * @return Une copie de la grille de Sudoku.
+     */
+    private int[][] copyGrid(int[][] grid) {
+        int[][] copy = new int[9][9];
+        for (int i = 0; i < 9; i++) {
+            System.arraycopy(grid[i], 0, copy[i], 0, 9);
+        }
+        return copy;
+    }
 }

@@ -48,24 +48,24 @@ public class AddNumberListener implements ActionListener {
                 try {
                     value = Integer.parseInt(input);
                 } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre valide.");
+                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre valide.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Vérifier si le nombre saisi est valide
                 if (!SudokuUtils.isValidNumber(value)) {
-                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.");
+                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Vérifier si le nombre peut être placé à cette position
                 if (!model.canPlaceNumber(row, col, value)) {
-                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.");
+                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Placer le nombre dans la grille et rafraîchir la vue
                 model.getGrid()[row][col] = value;
                 view.repaint();
             } else {
-                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en 1er!");
+                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!", "Erreur", JOptionPane.ERROR_MESSAGE);
             }
         }
 
@@ -84,24 +84,24 @@ public class AddNumberListener implements ActionListener {
                 try {
                     value = Integer.parseInt(input);
                 } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre valide.");
+                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre valide.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Vérifier si le nombre saisi est valide
                 if (!SudokuUtils.isValidNumber(value)) {
-                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.");
+                    JOptionPane.showMessageDialog(null, "Saisie invalide! Veuillez entrer un nombre entre 1 et 9.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Vérifier si le nombre peut être placé à cette position
                 if (!model.canPlaceNumber(row, col, value)) {
-                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.");
+                    JOptionPane.showMessageDialog(null, "Ce nombre ne peut pas être placé à cause d'un conflit de placement.", "Avertissement", JOptionPane.WARNING_MESSAGE);
                     return;
                 }
                 // Placer le nombre dans la grille et rafraîchir la vue
                 model.getGrid()[row][col] = value;
                 view.repaint();
             } else {
-                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en 1er!");
+                JOptionPane.showMessageDialog(null, "Veuillez cliquer sur la cellule en premier!", "Erreur", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
