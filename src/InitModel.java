@@ -153,9 +153,9 @@ public class InitModel {
     }
 
     /**
-     * Vérifie si la grille actuelle peut être résolue sans placer les nombres de solution dans la grille.
+     * Vérifie si la grille actuelle peut être résolue sans placer les nombres manquant dans la grille.
      *
-     * @return Si la grille est résoluble sans placer les numéros de solution dans la grille.
+     * @return Si la grille est résoluble sans placer les nombres manquant dans la grille.
      */
     public boolean isSolvable() {
         int[][] tempGrid = copyGrid(grid);
