@@ -56,6 +56,9 @@ mrproper : clean $(OUTDIR)/Main.class
 
 doc :
 	javadoc -d $(DOCDIR) $(SRCDIR)/*.java
+ 
+seedoc :
+	firefox doc/index.html &
 
 ### BUTS FACTICES ###
 
