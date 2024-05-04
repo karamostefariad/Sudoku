@@ -68,6 +68,9 @@ La méthode de résolution implémentée dans ce projet utilise la récursivité
 - Le backtracking permet d'explorer toutes les combinaisons possibles de chiffres pour chaque case, en effectuant des choix et en revenant en arrière lorsque ces choix mènent à une impasse.
 - Cela garantit une recherche exhaustive de la solution, assurant ainsi la résolution correcte du Sudoku.
 
+### Algorigramme
+![Algorigramme de l'algorithme de résolution automatique](img/algorigramme.png)
+
 ## Crédits
 -   Code :
     - Riad Kara-mostefa (@kara-mosr)
